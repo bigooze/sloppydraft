@@ -457,6 +457,14 @@ body.focus-mode #editor {
     pointer-events: none;
 }
 
+:root.smaller-text-mode #editor {
+    font-size: clamp(10pt, 1.6vw, 12pt);
+}
+
+:root.larger-text-mode #editor {
+    font-size: clamp(14pt, 2.4vw, 18pt);
+}
+
 /* Import and export dialogs share their layout and interaction styles. */
 #export-dialog,
 #import-dialog {
@@ -635,6 +643,14 @@ body.focus-mode #editor {
                                 <option value="special-elite">Special Elite</option>
                             </select>
                         </label>
+                        <label class="font-choice" for="text-size">
+                            <span>Text size</span>
+                            <select id="text-size">
+                                <option value="regular">Regular</option>
+                                <option value="smaller">Smaller</option>
+                                <option value="larger">Larger</option>
+                            </select>
+                        </label>
                     </div>
                 </section>
                 <section class="options-group" aria-labelledby="document-heading">
@@ -710,6 +726,7 @@ const timerStatus = document.getElementById("timer-status");
 const workName = document.getElementById("work-name");
 const lightModeButton = document.getElementById("light-mode");
 const fontModeButton = document.getElementById("font-mode");
+const textSizeButton = document.getElementById("text-size");
 const burnButton = document.getElementById("burn");
 const burnPrompt = document.getElementById("burn-prompt");
 const burnCountdown = document.getElementById("burn-countdown");
@@ -730,6 +747,10 @@ let writingFont = ["serif", "sans-serif", "courier-prime", "special-elite"].incl
     : savedFontMode === "courier" || localStorage.getItem("courier-mode") === "true"
         ? "courier-prime"
         : "serif";
+const savedTextSize = localStorage.getItem("writing-text-size");
+let writingTextSize = ["regular", "smaller", "larger"].includes(savedTextSize)
+    ? savedTextSize
+    : "regular";
 let focusMode = localStorage.getItem("toolbar-hidden") === "true";
 let showTotalCount = localStorage.getItem("show-total-count") !== "false";
 let showSessionCount = localStorage.getItem("show-session-count") !== "false";
@@ -785,6 +806,12 @@ function updateFontMode() {
     fontModeButton.value = writingFont;
 }
 
+function updateTextSize() {
+    document.documentElement.classList.toggle("smaller-text-mode", writingTextSize === "smaller");
+    document.documentElement.classList.toggle("larger-text-mode", writingTextSize === "larger");
+    textSizeButton.value = writingTextSize;
+}
+
 function updateLightMode() {
     document.documentElement.classList.toggle("light-mode", lightMode);
     document.body.classList.toggle("light-mode", lightMode);
@@ -825,6 +852,7 @@ function updateWordCounts() {
 function saveEditor() {
     localStorage.setItem("document-html", editor.innerHTML);
     updateWordCounts();
+    window.scrollTo(0, document.documentElement.scrollHeight);
 }
 
 function updateSessionTimer() {
@@ -959,6 +987,7 @@ function insertTextAtSelection(text) {
 // Apply saved settings and refresh the word count once on page load.
 updateLightMode();
 updateFontMode();
+updateTextSize();
 setFocusMode(focusMode, false);
 saveEditor();
 
@@ -1030,6 +1059,12 @@ fontModeButton.addEventListener("change", () => {
     writingFont = fontModeButton.value;
     localStorage.setItem("writing-font", writingFont);
     updateFontMode();
+});
+
+textSizeButton.addEventListener("change", () => {
+    writingTextSize = textSizeButton.value;
+    localStorage.setItem("writing-text-size", writingTextSize);
+    updateTextSize();
 });
 
 // The burn action is deliberately separate from normal editing and requires five presses.
