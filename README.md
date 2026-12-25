@@ -9,6 +9,8 @@ Backspace and Delete never erase text. Instead, they wrap the affected word in s
 
 Open Options to set total-document and current-session word goals, switch between light/dark themes, choose a writing font, set the text size to regular, smaller, or larger, open or export a document, and access other controls. The text size setting is saved in your browser. The page follows the bottom of the document as you write. The bottom bar shows total and session word counts by default; each can be hidden independently in Options. A goal of 0 disables that goal. Session count is the net change in the document's word count since the current tab was opened.
 
+On a phone, open the hosted page over HTTPS and choose **Install on this device** in Options. If the browser does not offer an install prompt, use its menu to add the page to your home screen; on iPhone/iPad, use Safari's **Share → Add to Home Screen**. The app shell is cached for offline use after the first online visit. Drafts remain in that browser's local storage, so export backups regularly.
+
 Click the timer beside the bottom counts to start a 15-minute writing session. Click it again to stop and reset the timer.
 
 Use Focus mode in the footer to hide the menu and header for a distraction-free writing view. The footer stays visible and its button exits Focus mode; the setting is saved in your browser.
@@ -32,6 +34,8 @@ The app is intentionally kept in one file: `index.html` contains the page struct
 3. **Editing:** The editor is a `contenteditable` element. `keydown`, `beforeinput`, and `paste` handlers intercept browser defaults. `markWord()` uses the selection and DOM ranges to mark a word instead of deleting it.
 4. **File input/output:** The local-file input reads plain text with `File.text()`. Export creates a `File`; a temporary object URL makes it downloadable without a server. Imports use `textContent` so file contents become text, not executable markup.
 5. **Dropbox:** `startDropboxAuthorization()` creates a PKCE challenge and redirects to Dropbox. `finishDropboxAuthorization()` validates the returned state, exchanges the authorization code, and resumes the requested action. Listing and downloading use Dropbox's API; `getDropboxAccessToken()` shares the session-token check between opening and saving.
+
+The installable app uses `manifest.webmanifest`, `service-worker.js`, and the icons in `icons/`. The service worker caches the app shell for offline startup; Dropbox and web fonts still need an internet connection.
 
 ### Try these small changes
 
