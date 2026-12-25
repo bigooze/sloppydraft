@@ -55,67 +55,44 @@ body {
     color: var(--text);
 }
 
-/* Toolbar */
-.toolbar {
-    min-height: 72px;
-    padding: 0 32px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    border-bottom: 1px solid var(--border);
-}
-
-.toolbar-identity {
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.toolbar[hidden] {
-    display: none;
-}
-
 .brand {
     margin: 0;
     font: 600 12px/1 Georgia, serif;
     color: var(--text);
 }
 
-.toolbar-actions {
-    position: relative;
+.controls-menu {
+    position: fixed;
+    top: max(10px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    z-index: 5;
 }
 
-.toolbar:has(.options-menu[open]) {
-    flex-wrap: wrap;
-}
-
-.toolbar:has(.options-menu[open]) .toolbar-actions {
-    flex-basis: 100%;
-}
-
-.options-toggle {
-    display: block;
-    width: max-content;
-    margin-left: auto;
-    min-height: 38px;
+.controls-toggle {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
     border: 1px solid var(--field-border);
-    border-radius: 3px;
-    padding: 0 14px;
-    background: transparent;
+    border-radius: 50%;
+    background: var(--page-bg);
     color: var(--text);
-    font: 14px/1.4 system-ui, sans-serif;
+    font: 20px/1 system-ui, sans-serif;
     cursor: pointer;
+    list-style: none;
 }
 
-.options-toggle:hover,
-.options-menu[open] .options-toggle {
+.controls-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.controls-toggle:hover,
+.controls-menu[open] .controls-toggle {
     border-color: var(--accent);
     color: var(--accent-hover);
 }
 
-.options-toggle:focus-visible,
+.controls-toggle:focus-visible,
 .options-panel button:focus-visible,
 .options-panel a:focus-visible,
 .options-panel select:focus-visible,
@@ -125,9 +102,12 @@ body {
 }
 
 .options-panel {
-    width: min(340px, 100%);
-    max-height: min(60vh, 620px);
-    margin: 10px 0 0 auto;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(340px, calc(100vw - 20px));
+    max-height: min(78vh, 700px);
+    max-height: min(78dvh, 700px);
     padding: 18px;
     overflow-y: auto;
     border: 1px solid var(--border);
@@ -136,7 +116,22 @@ body {
     color: var(--text);
 }
 
+.controls-identity {
+    display: grid;
+    gap: 12px;
+}
+
+.controls-identity #work-name {
+    width: 100%;
+}
+
 .options-group + .options-group {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.controls-identity + .options-group {
     margin-top: 18px;
     padding-top: 16px;
     border-top: 1px solid var(--border);
@@ -284,24 +279,20 @@ body {
     text-align: right;
 }
 
-#footer-counts {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 2;
-    min-height: 34px;
-    padding: 7px 18px;
+#writing-progress {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     flex-wrap: wrap;
-    gap: 6px 20px;
-    border-top: 1px solid var(--border);
-    background: var(--page-bg);
+    gap: 10px 16px;
     color: var(--muted);
-    font: 11px/1.4 system-ui, sans-serif;
+    font: 12px/1.4 system-ui, sans-serif;
     font-variant-numeric: tabular-nums;
+}
+
+#autosave-status {
+    flex-basis: 100%;
+    overflow-wrap: anywhere;
 }
 
 .footer-count[hidden] {
@@ -340,14 +331,7 @@ body {
 }
 
 #timer-status {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    clip-path: inset(50%);
+    color: var(--muted);
 }
 
 #work-name {
@@ -391,8 +375,7 @@ body {
 #export:hover,
 #import:hover,
 #light-mode:hover,
-#burn:hover,
-#focus-mode:hover {
+#burn:hover {
     border-color: var(--accent);
     color: var(--accent-hover);
 }
@@ -400,31 +383,13 @@ body {
 #export:focus-visible,
 #import:focus-visible,
 #light-mode:focus-visible,
-#burn:focus-visible,
-#focus-mode:focus-visible {
+#burn:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 3px;
 }
 
 #burn-control {
     position: relative;
-}
-
-#focus-mode {
-    border: 1px solid var(--field-border);
-    border-radius: 3px;
-    min-height: 24px;
-    padding: 2px 8px;
-    background: transparent;
-    color: var(--text);
-    font: inherit;
-    cursor: pointer;
-}
-
-body.focus-mode #editor {
-    min-height: 100vh;
-    padding-top: 84px;
-    padding-bottom: 70px;
 }
 
 #burn-prompt {
@@ -452,7 +417,8 @@ body.focus-mode #editor {
 #editor {
     display: block;
     width: min(100%, 960px);
-    min-height: calc(100vh - 72px);
+    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0 auto;
     border: none;
     outline: none;
@@ -461,7 +427,7 @@ body.focus-mode #editor {
     font-size: clamp(12pt, 2vw, 14pt);
     font-family: Georgia, serif;
     line-height: 1.75;
-    padding: 48px 40px 80px;
+    padding: 58px 40px max(48px, env(safe-area-inset-bottom));
     caret-color: var(--editor-text);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -567,130 +533,108 @@ body.focus-mode #editor {
     font-family: system-ui, sans-serif;
 }
 
-/* Keep the toolbar usable on narrow screens. */
 @media (max-width: 600px) {
-    .toolbar {
-        min-height: 64px;
-        padding: 0 18px;
-        flex-wrap: wrap;
-        padding-block: 12px;
-    }
-
-    .toolbar-identity {
-        gap: 10px;
-    }
-
     #work-name {
-        width: min(130px, 38vw);
+        width: 100%;
     }
 
     #editor {
-        min-height: calc(100vh - 64px);
-        padding: 30px 22px 76px;
-    }
-
-    body.focus-mode #editor {
-        padding: 66px 22px 76px;
-    }
-
-    #footer-counts {
-        justify-content: space-around;
-        padding-inline: 10px;
+        padding: 58px 22px max(48px, env(safe-area-inset-bottom));
     }
 }
 </style>
 </head>
 
 <body>
-<header class="toolbar" id="toolbar">
-    <div class="toolbar-identity">
-        <h1 class="brand">sloppydraft</h1>
-        <input id="work-name" type="text" aria-label="Work name" placeholder="Work name" autocomplete="off">
-    </div>
-    <div class="toolbar-actions">
-        <details class="options-menu" id="options-menu">
-            <summary class="options-toggle">Options</summary>
-            <div class="options-panel" id="options-panel">
-                <section class="options-group" aria-labelledby="goals-heading">
-                    <h2 class="options-heading" id="goals-heading">Writing goals</h2>
-                    <div class="goal-fields">
-                        <label class="goal-field" for="total-goal">
-                            <span>Total word goal</span>
-                            <input id="total-goal" type="number" min="0" step="1" inputmode="numeric">
-                        </label>
-                        <label class="goal-field" for="session-goal">
-                            <span>Session word goal</span>
-                            <input id="session-goal" type="number" min="0" step="1" inputmode="numeric">
-                        </label>
-                    </div>
-                    <p class="options-note">Set a goal of 0 for no goal.</p>
-                </section>
-                <section class="options-group" aria-labelledby="counts-heading">
-                    <h2 class="options-heading" id="counts-heading">Bottom counts</h2>
-                    <div class="visibility-options">
-                        <label class="visibility-option"><input id="show-total-count" type="checkbox"> Show total word count</label>
-                        <label class="visibility-option"><input id="show-session-count" type="checkbox"> Show session word count</label>
-                    </div>
-                </section>
-                <section class="options-group" aria-labelledby="appearance-heading">
-                    <h2 class="options-heading" id="appearance-heading">Appearance</h2>
-                    <div class="menu-actions">
-                        <button id="light-mode" type="button" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">Light mode</button>
-                        <label class="font-choice" for="font-mode">
-                            <span>Writing font</span>
-                            <select id="font-mode">
-                                <option value="serif">Serif</option>
-                                <option value="sans-serif">Sans-serif</option>
-                                <option value="courier-prime">Courier Prime</option>
-                                <option value="special-elite">Special Elite</option>
-                            </select>
-                        </label>
-                        <label class="font-choice" for="text-size">
-                            <span>Text size</span>
-                            <select id="text-size">
-                                <option value="regular">Regular</option>
-                                <option value="smaller">Smaller</option>
-                                <option value="larger">Larger</option>
-                            </select>
-                        </label>
-                    </div>
-                </section>
-                <section class="options-group" aria-labelledby="document-heading">
-                    <h2 class="options-heading" id="document-heading">Document</h2>
-                    <div class="menu-actions">
-                        <button id="import" type="button" aria-label="Open document" aria-haspopup="dialog" aria-controls="import-dialog">Open</button>
-                        <button id="export" type="button" aria-label="Export document" aria-haspopup="dialog" aria-controls="export-dialog">Export</button>
-                        <div id="burn-control">
-                            <span id="burn-prompt" role="status" aria-live="polite" hidden>
-                                Press this 5 times in 5 seconds to burn everything
-                                <span id="burn-countdown"></span>
-                            </span>
-                            <button id="burn" type="button" aria-label="Burn all writing" title="Burn all writing">🔥 Burn it down!</button>
-                        </div>
-                    </div>
-                </section>
-                <section class="options-group" aria-label="More options">
-                    <div class="menu-actions">
-                        <button id="install-app" type="button">Install on this device</button>
-                        <a id="readme-link" href="README.md">README</a>
-                    </div>
-                    <p class="options-note" id="install-help" role="status" aria-live="polite"></p>
-                </section>
+<header>
+    <details class="controls-menu" id="options-menu">
+        <summary class="controls-toggle" aria-label="Writing controls"><span aria-hidden="true">☰</span></summary>
+        <div class="options-panel" id="options-panel">
+            <div class="controls-identity">
+                <h1 class="brand">sloppydraft</h1>
+                <input id="work-name" type="text" aria-label="Work name" placeholder="Work name" autocomplete="off">
             </div>
-        </details>
-    </div>
+            <section class="options-group" aria-labelledby="progress-heading">
+                <h2 class="options-heading" id="progress-heading">Progress</h2>
+                <div id="writing-progress" role="group" aria-label="Writing progress and timer">
+                    <span class="footer-count" id="total-count-display"><strong>total</strong> <output id="total-word-count">0</output><span id="total-goal-display"></span></span>
+                    <span class="footer-count" id="session-count-display"><strong>session</strong> <output id="session-word-count">0</output><span id="session-goal-display"></span></span>
+                    <button id="session-timer" type="button" aria-label="Start 15-minute writing timer">Start 15:00</button>
+                    <span id="autosave-status" role="status" aria-live="polite"></span>
+                    <span id="timer-status" role="status" aria-live="polite"></span>
+                </div>
+            </section>
+            <section class="options-group" aria-labelledby="goals-heading">
+                <h2 class="options-heading" id="goals-heading">Writing goals</h2>
+                <div class="goal-fields">
+                    <label class="goal-field" for="total-goal">
+                        <span>Total word goal</span>
+                        <input id="total-goal" type="number" min="0" step="1" inputmode="numeric">
+                    </label>
+                    <label class="goal-field" for="session-goal">
+                        <span>Session word goal</span>
+                        <input id="session-goal" type="number" min="0" step="1" inputmode="numeric">
+                    </label>
+                </div>
+                <p class="options-note">Set a goal of 0 for no goal.</p>
+            </section>
+            <section class="options-group" aria-labelledby="counts-heading">
+                <h2 class="options-heading" id="counts-heading">Word count display</h2>
+                <div class="visibility-options">
+                    <label class="visibility-option"><input id="show-total-count" type="checkbox"> Show total word count</label>
+                    <label class="visibility-option"><input id="show-session-count" type="checkbox"> Show session word count</label>
+                </div>
+            </section>
+            <section class="options-group" aria-labelledby="appearance-heading">
+                <h2 class="options-heading" id="appearance-heading">Appearance</h2>
+                <div class="menu-actions">
+                    <button id="light-mode" type="button" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">Light mode</button>
+                    <label class="font-choice" for="font-mode">
+                        <span>Writing font</span>
+                        <select id="font-mode">
+                            <option value="serif">Serif</option>
+                            <option value="sans-serif">Sans-serif</option>
+                            <option value="courier-prime">Courier Prime</option>
+                            <option value="special-elite">Special Elite</option>
+                        </select>
+                    </label>
+                    <label class="font-choice" for="text-size">
+                        <span>Text size</span>
+                        <select id="text-size">
+                            <option value="regular">Regular</option>
+                            <option value="smaller">Smaller</option>
+                            <option value="larger">Larger</option>
+                        </select>
+                    </label>
+                </div>
+            </section>
+            <section class="options-group" aria-labelledby="document-heading">
+                <h2 class="options-heading" id="document-heading">Document</h2>
+                <div class="menu-actions">
+                    <button id="import" type="button" aria-label="Open document" aria-haspopup="dialog" aria-controls="import-dialog">Open</button>
+                    <button id="export" type="button" aria-label="Export document" aria-haspopup="dialog" aria-controls="export-dialog">Export</button>
+                    <div id="burn-control">
+                        <span id="burn-prompt" role="status" aria-live="polite" hidden>
+                            Press this 5 times in 5 seconds to burn everything
+                            <span id="burn-countdown"></span>
+                        </span>
+                        <button id="burn" type="button" aria-label="Burn all writing" title="Burn all writing">🔥 Burn it down!</button>
+                    </div>
+                </div>
+            </section>
+            <section class="options-group" aria-label="More options">
+                <div class="menu-actions">
+                    <button id="install-app" type="button">Install on this device</button>
+                    <a id="readme-link" href="README.md">README</a>
+                </div>
+                <p class="options-note" id="install-help" role="status" aria-live="polite"></p>
+            </section>
+        </div>
+    </details>
 </header>
 <main>
     <div id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Document" data-placeholder="Start writing..." spellcheck="true"></div>
 </main>
-<footer id="footer-counts" aria-label="Writing progress and timer">
-    <span class="footer-count" id="total-count-display"><strong>total</strong> <output id="total-word-count">0</output><span id="total-goal-display"></span></span>
-    <span class="footer-count" id="session-count-display"><strong>session</strong> <output id="session-word-count">0</output><span id="session-goal-display"></span></span>
-    <button id="session-timer" type="button" aria-label="Start 15-minute writing timer">Start 15:00</button>
-    <button id="focus-mode" type="button" aria-controls="toolbar" aria-pressed="false">Focus mode</button>
-    <span id="autosave-status" role="status" aria-live="polite"></span>
-    <span id="timer-status" role="status" aria-live="polite"></span>
-</footer>
 <dialog id="export-dialog" aria-labelledby="export-heading">
     <h2 class="dialog-heading" id="export-heading">Export document</h2>
     <div class="dialog-actions">
@@ -735,8 +679,6 @@ const textSizeButton = document.getElementById("text-size");
 const burnButton = document.getElementById("burn");
 const burnPrompt = document.getElementById("burn-prompt");
 const burnCountdown = document.getElementById("burn-countdown");
-const toolbar = document.getElementById("toolbar");
-const focusModeButton = document.getElementById("focus-mode");
 const optionsMenu = document.getElementById("options-menu");
 const installAppButton = document.getElementById("install-app");
 const installHelp = document.getElementById("install-help");
@@ -745,7 +687,7 @@ const AUTOSAVE_IDLE_DELAY = 3000;
 const AUTOSAVE_DATABASE = "sloppydraft-autosave";
 const AUTOSAVE_STORE = "settings";
 
-// Preferences and drafts persist across reloads; OAuth tokens last only for this tab.
+// Preferences and drafts persist across reloads.
 let lightMode = localStorage.getItem("light-mode") === "true";
 const savedFontMode = localStorage.getItem("writing-font");
 let writingFont = ["serif", "sans-serif", "courier-prime", "special-elite"].includes(savedFontMode)
@@ -757,7 +699,6 @@ const savedTextSize = localStorage.getItem("writing-text-size");
 let writingTextSize = ["regular", "smaller", "larger"].includes(savedTextSize)
     ? savedTextSize
     : "regular";
-let focusMode = localStorage.getItem("toolbar-hidden") === "true";
 let showTotalCount = localStorage.getItem("show-total-count") !== "false";
 let showSessionCount = localStorage.getItem("show-session-count") !== "false";
 let burnPresses = 0;
@@ -831,20 +772,6 @@ function updateLightMode() {
     lightModeButton.textContent = lightMode ? "Dark mode" : "Light mode";
 }
 
-function setFocusMode(enabled, moveFocus = true) {
-    focusMode = enabled;
-    if (enabled) optionsMenu.open = false;
-    toolbar.hidden = enabled;
-    focusModeButton.setAttribute("aria-pressed", String(enabled));
-    focusModeButton.textContent = enabled ? "Exit focus mode" : "Focus mode";
-    document.body.classList.toggle("focus-mode", enabled);
-    localStorage.setItem("toolbar-hidden", String(enabled));
-
-    if (moveFocus) {
-        (enabled ? focusModeButton : optionsMenu.querySelector("summary")).focus();
-    }
-}
-
 function updateWordCounts() {
     const total = countWords(editor.textContent);
     const session = Math.max(0, total - sessionStartWordCount);
@@ -862,8 +789,51 @@ function updateWordCounts() {
 function saveEditor(scheduleAutosave = true) {
     localStorage.setItem("document-html", editor.innerHTML);
     updateWordCounts();
-    window.scrollTo(0, document.documentElement.scrollHeight);
-    if (scheduleAutosave) scheduleFileAutosave();
+    if (scheduleAutosave) {
+        scheduleFileAutosave();
+        scheduleCaretIntoView();
+    }
+}
+
+let caretScrollFrame = 0;
+
+function scrollCaretIntoView() {
+    caretScrollFrame = 0;
+    const selection = window.getSelection();
+    if (!selection?.rangeCount || !selection.focusNode
+        || (selection.focusNode !== editor && !editor.contains(selection.focusNode))) {
+        return;
+    }
+
+    const range = document.createRange();
+    range.setStart(selection.focusNode, selection.focusOffset);
+    range.collapse(true);
+    let caretRect = range.getBoundingClientRect();
+    if (!caretRect.height && selection.focusNode.nodeType === Node.TEXT_NODE) {
+        const textLength = selection.focusNode.textContent.length;
+        const offset = selection.focusOffset > 0 ? selection.focusOffset - 1 : 0;
+        if (textLength) {
+            range.setStart(selection.focusNode, offset);
+            range.setEnd(selection.focusNode, Math.min(offset + 1, textLength));
+            caretRect = range.getBoundingClientRect();
+        }
+    }
+    if (!caretRect.height) return;
+
+    const viewportTop = window.visualViewport?.offsetTop || 0;
+    const viewportHeight = window.visualViewport?.height || window.innerHeight;
+    const margin = Math.min(40, viewportHeight * 0.08);
+    const visibleTop = viewportTop + margin;
+    const visibleBottom = viewportTop + viewportHeight - margin;
+    if (caretRect.top < visibleTop) {
+        window.scrollBy(0, caretRect.top - visibleTop);
+    } else if (caretRect.bottom > visibleBottom) {
+        window.scrollBy(0, caretRect.bottom - visibleBottom);
+    }
+}
+
+function scheduleCaretIntoView() {
+    if (!caretScrollFrame) caretScrollFrame = requestAnimationFrame(scrollCaretIntoView);
 }
 
 function openAutosaveDatabase() {
@@ -1106,10 +1076,24 @@ function insertTextAtSelection(text) {
 updateLightMode();
 updateFontMode();
 updateTextSize();
-setFocusMode(focusMode, false);
 saveEditor(false);
 
-focusModeButton.addEventListener("click", () => setFocusMode(!focusMode));
+editor.addEventListener("focus", () => {
+    optionsMenu.open = false;
+    scheduleCaretIntoView();
+});
+editor.addEventListener("click", scheduleCaretIntoView);
+editor.addEventListener("keyup", scheduleCaretIntoView);
+document.addEventListener("selectionchange", () => {
+    const selection = window.getSelection();
+    if (selection?.focusNode && editor.contains(selection.focusNode)) {
+        scheduleCaretIntoView();
+    }
+});
+window.visualViewport?.addEventListener("resize", scheduleCaretIntoView);
+document.addEventListener("pointerdown", (event) => {
+    if (optionsMenu.open && !optionsMenu.contains(event.target)) optionsMenu.open = false;
+});
 
 window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
@@ -1306,6 +1290,7 @@ function loadImportedDocument(text, filename) {
 
 // Wire up dialogs and local-file actions.
 document.getElementById("export").addEventListener("click", () => {
+    optionsMenu.open = false;
     exportStatus.textContent = "";
     exportDialog.showModal();
 });
@@ -1315,6 +1300,7 @@ document.getElementById("close-export").addEventListener("click", () => {
 });
 
 document.getElementById("import").addEventListener("click", () => {
+    optionsMenu.open = false;
     importStatus.textContent = "";
     importDialog.showModal();
 });
